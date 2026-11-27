@@ -1,51 +1,39 @@
-/* _sass/_topbar.scss  */
-
-:root {
-  --bar-h: 56px;   /* upper bar height */
-  --max: 80ch;     /* content width */
-  --g: 1rem;       /* margin space */
+.has-navigation {
+  margin-top: 0;
 }
 
-main, .container, .wrap, .inner {
-  width: min(100% - 2 * var(--g), var(--max));
-  margin-inline: auto;
-}
-
-/* Upper link bar */
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 0;
+  z-index: 10;
   background: #fff;
-  border-bottom: 0px solid #eaeaea;
   backdrop-filter: saturate(180%) blur(8px);
 }
 
-/* Menu */
-.topbar .container {
+.topbar-inner {
+  padding: .25rem 0;
+  min-height: var(--bar-h);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: .5rem;
-  min-height: var(--bar-h);
-  padding: .25rem 0;
 }
 
-/* Links */
 .topbar a {
-  text-decoration: none;
   color: #333;
   font-weight: 500;
   padding: .4rem .75rem;
   border-radius: .5rem;
   transition: background .2s ease, color .2s ease;
+  overflow-wrap: anywhere;
 }
 
 .topbar a:hover,
 .topbar a:focus {
   background: #f5f5f5;
   color: #000;
+  text-decoration: none;
 }
 
 .topbar a.is-active {
@@ -53,12 +41,12 @@ main, .container, .wrap, .inner {
   font-weight: 600;
 }
 
-/* for small screens */
 @media (max-width: 720px) {
-  .topbar .container {
+  .topbar-inner {
     justify-content: space-around;
     gap: .25rem;
   }
+
   .topbar a {
     flex: 1 1 auto;
     text-align: center;
@@ -67,15 +55,9 @@ main, .container, .wrap, .inner {
   }
 }
 
-/* no extra space */
-body {
-  margin-top: 0;
-}
-section:first-of-type {
-  margin-top: 0;
-  padding-top: 0;
-}
-
-h1, h2, h3, section {
-  scroll-margin-top: var(--bar-h);
+// A wrapped menu should not obscure the article on short mobile screens.
+@media (max-width: 30rem), (max-height: 30rem) {
+  .topbar {
+    position: static;
+  }
 }
