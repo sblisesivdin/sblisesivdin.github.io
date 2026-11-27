@@ -1,14 +1,17 @@
 ---
 layout: default
 title: Blog
-description: Notes on Nanoworks, Rotpack, and other projects.
+description: Notes on Nanoworks, Aestimo, other projects, and science
 permalink: /blog/
 ---
-<header class="blog-header">
-  <h1>{{ page.title | escape }}</h1>
-  <p>{{ page.description | escape }}</p>
-  <p><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS/Atom</a></p>
-</header>
+<p><img src="{{ '/assets/topbanner2027.png' | relative_url }}" alt="SBL"></p>
+
+<p><strong>Sefer Bora Lişesivdin</strong>, Professor of Physics, PhD, SMIEEE</p>
+
+<h2>{{ page.title | escape }}</h2>
+
+<p>{{ page.description | escape }}</p>
+<p><a href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS/Atom</a></p>
 {% if site.posts.size > 0 %}
   {% include post-list.html posts=site.posts %}
 {% else %}
